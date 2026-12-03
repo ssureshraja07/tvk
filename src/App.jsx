@@ -8,6 +8,7 @@ import Gallery from "./pages/Gallery";
 import About from "./pages/About";
 import Login from "./pages/Login";
 import JoinUs from "./pages/JoinUs";
+import ScrollEffects from "./components/ScrollEffects";
 import Footer from "./components/Footer";
 
 import { LanguageProvider } from "./context/LanguageContext";
@@ -16,6 +17,7 @@ function App() {
   return (
     <LanguageProvider>
       <BrowserRouter>
+        <ScrollEffects />
         <Navbar />
 
         <Routes>
