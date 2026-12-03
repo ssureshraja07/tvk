@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+
+@layer components {
+  .career-input {
+    @apply w-full min-w-0 border border-gray-300 rounded-lg px-3 py-2.5 text-sm text-gray-800 bg-white outline-none transition-all duration-200;
+  }
+
+  .career-input:focus {
+    @apply border-red-700 ring-2 ring-red-100;
+  }
+
+  .career-input::placeholder {
+    @apply text-gray-400;
+  }
+
+  .career-tag {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 text-xs font-medium;
+  }
+}
