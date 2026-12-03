@@ -5,17 +5,10 @@ import { useLocation } from "react-router-dom";
 export default function ScrollEffects() {
   const location = useLocation();
 
-  // Every new page starts from the top
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: "instant",
-    });
-  }, [location.pathname]);
+    // Always start the new page from the top
+    window.scrollTo(0, 0);
 
-  // Reveal page sections while scrolling
-  useEffect(() => {
     const elements = document.querySelectorAll(
       "main section, main article, main [data-reveal]"
     );
@@ -37,18 +30,19 @@ export default function ScrollEffects() {
         });
       },
       {
-        threshold: 0.12,
-        rootMargin: "0px 0px -40px 0px",
+        threshold: 0.05,
+        rootMargin: "0px 0px 0px 0px",
       }
     );
 
     elements.forEach((element) => {
+      element.classList.remove("is-visible");
       element.classList.add("reveal-on-scroll");
       observer.observe(element);
     });
 
     return () => observer.disconnect();
-  }, [location.pathname]);
+  }, [location.pathname, location.search]);
 
   return null;
 }
